@@ -24,7 +24,7 @@ export type OrchestrationProposeGroup = {
 const MAX_CALLEES = 8;
 const MAX_DECIDE = 8;
 const MAX_SUMMARY = 4000;
-const STATUS = new Set(["accepted", "sent", "completed", "failed"]);
+const STATUS = new Set(["accepted", "sent", "completed", "failed", "no_reply"]);
 const ID_RE = /^[A-Za-z][A-Za-z0-9_]{0,31}$/;
 
 function asRecord(v: unknown): Record<string, unknown> | null {
@@ -332,11 +332,13 @@ export function orchLine(
     orchCalled: (name: string) => string;
     orchAsked: (name: string) => string;
     orchFailed: (name: string) => string;
+    orchNoReply: (name: string) => string;
   },
   names?: Record<string, string>,
 ): string {
   const label = calleeLabel(c, names);
   if (c.status === "failed") return t.orchFailed(label);
+  if (c.status === "no_reply") return t.orchNoReply(label);
   if (c.status === "accepted" || c.status === "sent") return t.orchAsked(label);
   return t.orchCalled(label);
 }

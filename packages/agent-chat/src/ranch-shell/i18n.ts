@@ -76,6 +76,8 @@ export type RanchMessages = {
   orchAsked: (name: string) => string;
   /** Agent bubble: invoke failed. */
   orchFailed: (name: string) => string;
+  /** Agent bubble: callee accepted, then never replied. */
+  orchNoReply: (name: string) => string;
   /** Expanded callee chip: agent id / hop labels. */
   orchIdLabel: string;
   orchHopLabel: string;
@@ -1023,6 +1025,7 @@ const en: RanchMessages = {
   orchCalled: (name) => `Called ${name}`,
   orchAsked: (name) => `Asked ${name}`,
   orchFailed: (name) => `Couldn't reach ${name}`,
+  orchNoReply: (name) => `No reply from ${name}`,
   orchIdLabel: "id",
   orchHopLabel: "hop",
   orchCopy: "Copy",
@@ -2027,6 +2030,7 @@ const zh: RanchMessages = {
   orchCalled: (name) => `调用了 ${name}`,
   orchAsked: (name) => `已请 ${name}`,
   orchFailed: (name) => `没叫到 ${name}`,
+  orchNoReply: (name) => `没回 ${name}`,
   orchIdLabel: "id",
   orchHopLabel: "hop",
   orchCopy: "复制",
